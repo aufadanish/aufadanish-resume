@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tavern Comments | Aufa Danish</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">⚔️ AUFA.RESUME</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="dropdown">
+        <a href="#">Profile ▾</a>
+        <div class="dropdown-content">
+          <a href="index2.html">Personal Info & Hobbies</a>
+          <a href="index3.html">Education, Skills & Awards</a>
+        </div>
+      </li>
+      <li class="dropdown">
+        <a href="#">Worklab ▾</a>
+        <div class="dropdown-content">
+          <a href="practical.html">Practical Work</a>
+          <a href="casestudy.html">Case Study</a>
+          <a href="index4.html">Assignment</a>
+        </div>
+      </li>
+      <li><a href="games.html">Games</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <div class="rpg-box">
+      <h2 class="rpg-title">💬 TAVERN COMMENT BOARD</h2>
+      <p style="margin-bottom: 20px;">Leave a comment or feedback for Aufa Danish! Your message will be posted below and sent directly to the adventurer's inbox.</p>
+
+      <!-- GANTI EMEL_ANDA@gmail.com DENGAN EMEL SEBENAR ANDA -->
+      <form id="commentForm" action="https://formsubmit.co" method="POST">
+        <input type="hidden" name="_subject" value="New Comment on Aufa Danish RPG Resume!">
+        <input type="hidden" name="_captcha" value="false">
+
+        <label for="playerName" style="color: var(--accent-gold);">ADVENTURER NAME:</label>
+        <input type="text" id="playerName" name="name" class="rpg-input" placeholder="Enter your name..." required>
+
+        <label for="playerComment" style="color: var(--accent-gold);">YOUR COMMENT:</label>
+        <textarea id="playerComment" name="comment" rows="4" class="rpg-textarea" placeholder="Write your comment here..." required></textarea>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+          <button type="submit" class="rpg-btn">📨 POST COMMENT</button>
+          <a href="index.html" class="rpg-btn" style="background: var(--accent-cyan);">🏠 BACK TO HOME</a>
+        </div>
+      </form>
+    </div>
+
+    <div class="rpg-box">
+      <h2 class="rpg-title">📜 RECENT COMMENTS</h2>
+      <div id="commentList">
+        <div class="comment-item">
+          <div class="comment-author">⚔️ Guild Master</div>
+          <p>Awesome RPG resume design, Aufa Danish! Keep leveling up!</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Aufa Danish • Crafted in RPG Style</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('commentForm');
+    const commentList = document.getElementById('commentList');
+
+    window.onload = function() {
+      const saved = JSON.parse(localStorage.getItem('aufa_comments') || '[]');
+      saved.forEach(item => renderComment(item.name, item.text));
+    };
+
+    form.addEventListener('submit', function() {
+      const name = document.getElementById('playerName').value;
+      const text = document.getElementById('playerComment').value;
+
+      const saved = JSON.parse(localStorage.getItem('aufa_comments') || '[]');
+      saved.unshift({ name, text });
+      localStorage.setItem('aufa_comments', JSON.stringify(saved));
+    });
+
+    function renderComment(name, text) {
+      const div = document.createElement('div');
+      div.className = 'comment-item';
+      div.innerHTML = `<div class="comment-author">🛡️ ${name}</div><p>${text}</p>`;
+      commentList.prepend(div);
+    }
+  </script>
+  
+<script src="rpg-system.js"></script>
+
+</body>
+</html>
